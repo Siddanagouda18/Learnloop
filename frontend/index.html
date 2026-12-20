@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Study your own material with simple explanations, examples, and source-based answers.">
+  <title>LearnLoop — Study Companion</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="LearnLoop home">LearnLoop</a>
+    <span class="api-status" id="api-status">Connecting to your study space…</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Your AI study companion</p>
+      <h1 id="page-title">Understand your study material, one idea at a time.</h1>
+      <p>Upload a document to get a clear summary, a beginner-friendly explanation, real-world examples, and answers grounded in your material.</p>
+    </section>
+
+    <p class="page-message" id="page-message" role="status" aria-live="polite"></p>
+
+    <section class="panel study-assistant" aria-labelledby="study-assistant-title">
+      <div class="section-heading">
+        <p class="eyebrow">Start with your material</p>
+        <h2 id="study-assistant-title">Study with LearnLoop</h2>
+        <p>Choose a document. LearnLoop will find the useful parts, explain them simply, and show where its answers came from.</p>
+      </div>
+
+      <form id="material-form">
+        <label for="material-topic">What are you studying?</label>
+        <input id="material-topic" name="topic" type="text" placeholder="e.g. How APIs work" required>
+
+        <label for="material-file">Choose a study document</label>
+        <input id="material-file" name="file" type="file" accept=".pdf,.txt,.md,.docx" required>
+        <p class="field-help">Choose a PDF, Word document, text file, or Markdown file.</p>
+
+        <button id="analyze-material" type="submit">Analyze my material</button>
+      </form>
+
+      <section id="study-results" class="study-results" aria-labelledby="study-results-title" hidden>
+        <h3 id="study-results-title">Your study guide</h3>
+
+        <article class="study-answer">
+          <h4>Quick summary</h4>
+          <p id="study-summary"></p>
+        </article>
+
+        <article class="study-answer">
+          <h4>Simple explanation</h4>
+          <p id="simple-explanation"></p>
+        </article>
+
+        <article class="study-answer">
+          <h4>Real-world example</h4>
+          <p id="real-world-example"></p>
+        </article>
+
+        <details id="source-drawer" class="source-area source-drawer">
+          <summary id="source-summary">Sources from your document</summary>
+          <ol id="source-list" class="source-list"></ol>
+        </details>
+      </section>
+
+      <section class="assistant-chat" aria-labelledby="chat-title">
+        <h3 id="chat-title">Ask a question</h3>
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <p class="empty-state">Upload a document to start asking questions about it.</p>
+        </div>
+
+        <form id="question-form">
+          <label for="learner-question">What would you like explained?</label>
+          <textarea id="learner-question" name="question" rows="3" placeholder="Ask about an idea from your document…" required></textarea>
+          <button type="submit">Ask LearnLoop</button>
+        </form>
+      </section>
+
+      <section id="follow-up" class="follow-up" aria-labelledby="follow-up-title" hidden>
+        <div class="follow-up-header">
+          <h3 id="follow-up-title">Quick check</h3>
+          <div id="quiz-scoreboard" class="quiz-scoreboard" aria-live="polite">
+            <span class="score-pill score-correct">Correct: <strong id="score-correct-count">0</strong></span>
+            <span class="score-pill score-wrong">Wrong: <strong id="score-wrong-count">0</strong></span>
+            <span class="score-pill score-total">Score: <strong id="score-total-display">0 / 0</strong></span>
+          </div>
+        </div>
+
+        <div id="follow-up-result" class="follow-up-result" role="status" aria-live="polite" hidden>
+          <p id="follow-up-verdict" class="follow-up-verdict"></p>
+          <p id="follow-up-feedback"></p>
+          <p id="follow-up-correct-answer" class="follow-up-correct-answer" hidden></p>
+        </div>
+
+        <p class="follow-up-label">Current question</p>
+        <p id="follow-up-question"></p>
+        <form id="follow-up-form">
+          <label for="follow-up-answer">Try answering in your own words</label>
+          <textarea id="follow-up-answer" name="answer" rows="2" required></textarea>
+          <div class="follow-up-actions">
+            <button type="submit">Check my answer</button>
+            <button type="button" id="save-check-score" class="button-secondary" disabled>Save score</button>
+            <button type="button" id="reset-check-score" class="button-ghost" disabled>Reset score</button>
+          </div>
+        </form>
+        <p id="follow-up-status" class="field-help" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel" aria-labelledby="add-lesson-title">
+        <div class="section-heading">
+          <p class="eyebrow">Build your library</p>
+          <h2 id="add-lesson-title">Add a lesson</h2>
+        </div>
+        <form id="lesson-form">
+          <label for="lesson-title">Lesson title</label>
+          <input id="lesson-title" name="title" type="text" placeholder="e.g. Python variables" required>
+
+          <label for="lesson-topic">Topic</label>
+          <input id="lesson-topic" name="topic" type="text" placeholder="e.g. Python" required>
+
+          <label for="lesson-content">Study material</label>
+          <textarea id="lesson-content" name="content" rows="7" placeholder="Paste or write a few notes to study…" required></textarea>
+
+          <button type="submit">Save lesson</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="lessons-title">
+        <div class="section-heading">
+          <p class="eyebrow">What you’re learning</p>
+          <h2 id="lessons-title">Your lessons</h2>
+        </div>
+        <div id="lesson-list" class="item-list" aria-live="polite">
+          <p class="empty-state">Your saved lessons will appear here.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="attempt-title">
+        <div class="section-heading">
+          <p class="eyebrow">Keep your momentum</p>
+          <h2 id="attempt-title">Record quiz progress</h2>
+        </div>
+        <form id="attempt-form">
+          <label for="attempt-topic">Topic</label>
+          <input id="attempt-topic" name="topic" type="text" placeholder="e.g. Python" required>
+
+          <label for="attempt-lesson-id">Related lesson (optional)</label>
+          <select id="attempt-lesson-id" name="lesson_id">
+            <option value="">No linked lesson</option>
+          </select>
+
+          <div class="score-fields">
+            <div>
+              <label for="attempt-score">Your score</label>
+              <input id="attempt-score" name="score" type="number" min="0" step="0.1" required>
+            </div>
+            <div>
+              <label for="attempt-max-score">Possible points</label>
+              <input id="attempt-max-score" name="max_score" type="number" min="0.1" step="0.1" required>
+            </div>
+          </div>
+
+          <button type="submit">Save progress</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="history-title">
+        <div class="section-heading">
+          <p class="eyebrow">Your practice over time</p>
+          <h2 id="history-title">Recent attempts</h2>
+        </div>
+        <div id="attempt-list" class="item-list" aria-live="polite">
+          <p class="empty-state">Your saved quiz attempts will appear here.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Small steps add up. Keep learning with LearnLoop.</p>
+  </footer>
+</body>
+</html>

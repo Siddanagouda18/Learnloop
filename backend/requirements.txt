@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-multipart
+google-genai>=3.8.0
+openai
+python-dotenv
+pypdf
+python-docx

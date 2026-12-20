@@ -1,0 +1,16 @@
+# Keep Python cache files and local virtual environments out of Git.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Keep API keys and other local settings private.
+.env
+.env.*
+!.env.example
+
+# Keep the local database and operating-system files out of Git.
+*.db
+*.sqlite3
+.DS_Store
+Thumbs.db
